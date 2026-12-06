@@ -1,11 +1,8 @@
-use std::fs::File;
-use std::io::{self, Read};
+use std::io::{self};
 use itertools::Itertools;
 
 fn main() -> io::Result<()> {
-    let mut file = File::open("input")?;
-    let mut contents = String::new();
-    file.read_to_string(&mut contents)?;
+    let contents = include_str!("input");
 
     let mut res = 0;
 

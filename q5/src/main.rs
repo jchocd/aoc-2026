@@ -1,11 +1,7 @@
 use std::collections::HashSet;
-use std::fs::File;
-use std::io::Read;
 
 fn main() -> std::io::Result<()> {
-    let mut file = File::open("input")?;
-    let mut contents = String::new();
-    file.read_to_string(&mut contents)?;
+    let contents = include_str!("input");
 
     let buttons: Vec<Button> = contents
         .split_whitespace()

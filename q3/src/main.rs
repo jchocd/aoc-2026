@@ -1,10 +1,7 @@
-use std::fs::File;
-use std::io::{self, Read};
+use std::io::{self};
 
 fn main() -> io::Result<()> {
-    let mut file = File::open("input")?;
-    let mut contents = String::new();
-    file.read_to_string(&mut contents)?;
+    let contents = include_str!("input");
     let grid: Vec<Vec<char>> = contents.lines().map(|line| line.chars().collect()).collect();
     let rows = grid.len();
     let cols = grid.first().map_or(0, Vec::len);
